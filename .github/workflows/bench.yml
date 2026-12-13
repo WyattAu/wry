@@ -19,6 +19,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   bench:
     strategy:
@@ -31,6 +34,7 @@ jobs:
           - { target: aarch64-apple-darwin, os: macos-latest, runner: '' }
 
     runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v6

@@ -6,6 +6,9 @@ on:
       - dev
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
@@ -26,6 +29,7 @@ jobs:
           - { args: --all-features, key: all }
 
     runs-on: ${{ matrix.platform.os }}
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v4
@@ -75,6 +79,7 @@ jobs:
 
   doc:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: install nightly
